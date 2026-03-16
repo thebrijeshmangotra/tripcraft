@@ -1,12 +1,11 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { TripDetails, ItineraryPlan } from "../types";
 
-const API_KEY =
-  process.env.API_KEY || "AIzaSyAST1S7pLUJIRfytEPuaJQbANgN4CniwtY";
+const API_KEY = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
 
 if (!API_KEY) {
   throw new Error(
-    "Gemini API Key is missing. Please set the API_KEY environment variable.",
+    "Gemini API Key is missing. Please set the NEXT_PUBLIC_GEMINI_API_KEY environment variable.",
   );
 }
 

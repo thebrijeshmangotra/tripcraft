@@ -15,7 +15,7 @@ import { LoaderIcon, AlertTriangleIcon } from "./IconComponents";
 // To use the map feature, you must set this environment variable.
 // For example, in a terminal session:
 // export GOOGLE_MAPS_API_KEY="YOUR_GOOGLE_MAPS_API_KEY"
-import { geminiApiKey } from "@/lib/constant";
+const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
 const containerStyle = { width: "100%", height: "200px" };
 const defaultCenter = { lat: 20.5937, lng: 78.9629 }; // Center of India
@@ -33,7 +33,7 @@ const MapComponent: React.FC<MapProps> = ({
   onPinsChange,
   searchRadius,
 }) => {
-  if (!geminiApiKey) {
+  if (!GOOGLE_MAPS_API_KEY) {
     return (
       <div
         role="alert"
@@ -52,7 +52,7 @@ const MapComponent: React.FC<MapProps> = ({
 
   const { isLoaded, loadError } = useJsApiLoader({
     id: "google-map-script",
-    googleMapsApiKey: geminiApiKey,
+    googleMapsApiKey: GOOGLE_MAPS_API_KEY,
     libraries: ["places", "geocoding"],
   });
 

@@ -62,6 +62,12 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="p-0">
         {/* User Section */}
+
+        <Button className="flex-1">
+          <UserIcon className="w-4 h-4" />
+          <span>Sign In</span>
+        </Button>
+
         <div className="flex flex-col border-t border-border gap-2 itmes-center p-2">
           <div className="flex-1 w-full flex flex-col gap-2">
             <div className="flex items-center space-x-3 p-3 justify-start">

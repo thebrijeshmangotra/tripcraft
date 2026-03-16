@@ -1,0 +1,32 @@
+(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push([typeof document === "object" ? document.currentScript : undefined,
+"[project]/node_modules/@supabase/node-fetch/browser.js [app-client] (ecmascript, async loader)", ((__turbopack_context__) => {
+
+__turbopack_context__.v((parentImport) => {
+    return Promise.resolve().then(() => {
+        return parentImport("[project]/node_modules/@supabase/node-fetch/browser.js [app-client] (ecmascript)");
+    });
+});
+}),
+"[project]/components/ItineraryDisplay.tsx [app-client] (ecmascript, async loader)", ((__turbopack_context__) => {
+
+__turbopack_context__.v((parentImport) => {
+    return Promise.all([
+  "static/chunks/_e530fae0._.js",
+  "static/chunks/components_ItineraryDisplay_tsx_139ebb79._.js"
+].map((chunk) => __turbopack_context__.l(chunk))).then(() => {
+        return parentImport("[project]/components/ItineraryDisplay.tsx [app-client] (ecmascript)");
+    });
+});
+}),
+"[project]/components/TripForm.tsx [app-client] (ecmascript, async loader)", ((__turbopack_context__) => {
+
+__turbopack_context__.v((parentImport) => {
+    return Promise.all([
+  "static/chunks/_6a084dc2._.js",
+  "static/chunks/components_TripForm_tsx_139ebb79._.js"
+].map((chunk) => __turbopack_context__.l(chunk))).then(() => {
+        return parentImport("[project]/components/TripForm.tsx [app-client] (ecmascript)");
+    });
+});
+}),
+]);

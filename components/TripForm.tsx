@@ -1,11 +1,13 @@
-import React from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import { TripDetails, availableActivities } from "@/types";
+import CityAutocomplete from "./city-autocomplete";
 import {
   Card,
   CardHeader,
   CardTitle,
   CardDescription,
   CardContent,
+  CardFooter,
 } from "./ui/Card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/Input";
@@ -33,50 +35,66 @@ const TripForm: React.FC<TripFormProps> = ({
   onSubmit,
   isLoading,
 }) => {
+  const [activity, setActivity] = useState<string[]>([]);
+  const [inputValue, setInputValue] = useState("");
+
   const handleActivityToggle = (activity: string) => {
-    console.log("activity", activity);
     const newActivities = tripDetails.activities.includes(activity)
       ? tripDetails.activities.filter((a) => a !== activity)
       : [...tripDetails.activities, activity];
     onDetailsChange({ activities: newActivities });
   };
 
+  const handleAddActivities = () => {
+    if (inputValue.trim()) {
+      const newActivities = inputValue
+        .split(",")
+        .map((a) => a.trim())
+        .filter((a) => a);
+      setActivity((prev) => [...prev, ...newActivities]);
+      setInputValue("");
+      onDetailsChange({
+        activities: [...tripDetails.activities, ...newActivities],
+      });
+    }
+  };
+
+  const activityList = useMemo(() => {
+    return [...availableActivities, ...activity];
+  }, [activity]);
+
   return (
-    <Card className="animate-fade-in">
-      <CardHeader>
+    <Card className="animate-fade-in h-full overflow-y-auto">
+      <CardHeader className="p-3">
         <CardTitle>Plan Your Journey</CardTitle>
         <CardDescription>
-          Tell us about your dream trip and we'll create the perfect itinerary
+          {`Tell us about your dream trip and we'll create the perfect itinerary`}
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="space-y-6">
-        <div className="space-y-2">
+      <CardContent className="grid gap-4 p-3">
+        <div className="flex flex-col gap-4 relative">
           <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
             Destination
           </label>
-          <Input
+          <CityAutocomplete
             value={tripDetails.destination}
-            onChange={(e) => onDetailsChange({ destination: e.target.value })}
+            onChange={(value) => onDetailsChange({ destination: value })}
             placeholder="Where would you like to go?"
-            className=""
-            type=""
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="flex gap-4">
           <DatePicker
-            label="Start Date"
-            value={tripDetails.startDate}
-            onChange={(e) => onDetailsChange({ startDate: e })}
-          />
-          <DatePicker
-            label="End Date"
-            value={tripDetails.endDate}
-            onChange={(e) => onDetailsChange({ endDate: e })}
+            label="Date Range"
+            value={{
+              startDate: tripDetails.startDate,
+              endDate: tripDetails.endDate,
+            }}
+            onChange={(e) => onDetailsChange(e)}
           />
         </div>
-        <div className="space-y-2 pb-3">
+        <div className="flex flex-col gap-4">
           <label className="text-sm font-medium leading-none">
             Number of Travelers
           </label>
@@ -87,7 +105,7 @@ const TripForm: React.FC<TripFormProps> = ({
             }}
           >
             <SelectTrigger className="w-full">
-              <SelectValue placeholder="Theme" />
+              <SelectValue placeholder="Select People" />
             </SelectTrigger>
             <SelectContent>
               {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
@@ -98,37 +116,54 @@ const TripForm: React.FC<TripFormProps> = ({
             </SelectContent>
           </Select>
         </div>
-        <label className="space-y-2">
+        <label className="flex flex-col gap-4">
           <span className="text-sm font-medium leading-none">Budget (₹)</span>
           <Input
             type="number"
             value={tripDetails.budget}
             placeholder="Enter your budget"
-            onChange={(e: any) => onDetailsChange({ budget: e.target.value })}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              onDetailsChange({ budget: parseInt(e.target.value) })
+            }
             className=""
           />
         </label>
 
-        <div className="space-y-3">
+        <div className="flex flex-col gap-4">
           <label className="text-sm font-medium leading-none">Interests</label>
           <div className="grid grid-cols-1 gap-3">
-            {availableActivities.map((activity) => (
-              <Label key={activity} className="flex items-center gap-2">
-                <Checkbox
-                  className={`peer/${activity}`}
-                  checked={tripDetails.activities.includes(activity)}
-                  onClick={() => handleActivityToggle(activity)}
-                />
-                <span
-                  className={`peer-checked/${activity}:text-primary-foreground text-sm font-medium leading-none cursor-pointer`}
-                >
-                  {activity}
-                </span>
-              </Label>
-            ))}
+            {activityList
+              .filter((v) => v.length)
+              .map((activity) => (
+                <Label key={activity} className="flex items-center gap-2">
+                  <Checkbox
+                    className={`peer/${activity}`}
+                    checked={tripDetails.activities.includes(activity)}
+                    onClick={() => handleActivityToggle(activity)}
+                  />
+                  <span
+                    className={`peer-checked/${activity}:text-primary-foreground text-sm font-medium leading-none cursor-pointer`}
+                  >
+                    {activity}
+                  </span>
+                </Label>
+              ))}
+            <Input
+              value={inputValue}
+              placeholder="Add other activities (comma separated)"
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleAddActivities();
+                }
+              }}
+              className="w-full"
+            />
           </div>
         </div>
-
+      </CardContent>
+      <CardFooter className="sticky bottom-0 left-0 w-full bg-card p-3">
         <Button
           onClick={onSubmit}
           disabled={isLoading}
@@ -144,7 +179,7 @@ const TripForm: React.FC<TripFormProps> = ({
             "Generate My Trip Plan"
           )}
         </Button>
-      </CardContent>
+      </CardFooter>
     </Card>
   );
 };

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar_new";
-import { AppSidebar } from "@/components/app-sidebar";
-import { ThemeToggler } from "@/components/ui";
-import { Suspense } from "react";
 import { ThemeProvider } from "@/components/theme-provider";
+import SessionProvider from "@/components/SessionProvider";
+import ConditionalLayout from "@/components/ConditionalLayout";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,24 +37,13 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <SidebarProvider>
-            <AppSidebar />
-            <main className="flex-1 space-y-2 px-2 py-3">
-              <div className="flex items-center justify-between">
-                <SidebarTrigger />
-                <ThemeToggler />
-              </div>
-              <Suspense
-                fallback={
-                  <div className="flex items-center justify-center min-h-96">
-                    Loading...
-                  </div>
-                }
-              >
+          <AuthProvider>
+            <SessionProvider>
+              <ConditionalLayout>
                 {children}
-              </Suspense>
-            </main>
-          </SidebarProvider>
+              </ConditionalLayout>
+            </SessionProvider>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>

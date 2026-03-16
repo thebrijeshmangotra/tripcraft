@@ -1,39 +1,62 @@
 "use client";
 
-import { useCallback, useState } from "react";
 import { CalendarIcon } from "lucide-react";
+import React, { useCallback, useMemo, useState } from "react";
 
-import { Button } from "./button";
-import { Calendar } from "./calendar";
-import { Label } from "./label";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import dayjs from "dayjs";
+import { type DateRange } from "react-day-picker";
+import { Button } from "./button";
+import { Calendar } from "./calendar";
+import { Label } from "./label";
 
-function DatePicker({
-  label,
-  value,
-  onChange,
-}: {
+interface OnChangeArgs {
+  startDate: string;
+  endDate: string;
+}
+
+interface DatePickerProps {
   label: string;
-  value: string;
-  onChange: (e: string) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const date = value ? dayjs(value).toDate() : undefined;
+  value?: {
+    startDate: string;
+    endDate: string;
+  };
+  onChange: (e: OnChangeArgs) => void;
+}
 
-  const handleChange = useCallback((selectedDate: Date | undefined) => {
-    if (selectedDate) {
-      onChange(dayjs(selectedDate).format("YYYY-MM-DD"));
-      setOpen(false);
+function DatePicker({ label, onChange }: DatePickerProps) {
+  const [open, setOpen] = useState(false);
+  const [dateRange, setDateRange] = React.useState<DateRange>({
+    from: new Date(),
+    to: new Date(),
+  });
+
+  const date = useMemo(
+    () => ({
+      startDate: dayjs(dateRange.from).format("DD/MM/YYYY"),
+      endDate: dayjs(dateRange.to).format("DD/MM/YYYY"),
+    }),
+    [dateRange.from, dateRange.to],
+  );
+
+  const handleDateSelect = (range: DateRange | undefined) => {
+    if (range) {
+      setDateRange(range);
+      if (range.from && range.to) {
+        onChange({
+          startDate: dayjs(range.from).format("YYYY-MM-DD"),
+          endDate: dayjs(range.to).format("YYYY-MM-DD"),
+        });
+      }
     }
-  }, [onChange]);
+  };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 flex-1">
       <Label htmlFor="date" className="px-1">
         {label || "Date"}
       </Label>
@@ -44,16 +67,18 @@ function DatePicker({
             id="date"
             className="w-full justify-between font-normal px-3"
           >
-            {value || "Select date"}
+            {`${date.startDate} - ${date.endDate}` || "Select date Range"}
             <CalendarIcon className="" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+        <PopoverContent className="w-[380px] overflow-hidden p-0">
           <Calendar
-            mode="single"
-            selected={date}
-            captionLayout="dropdown"
-            onSelect={handleChange}
+            mode="range"
+            defaultMonth={dateRange?.from}
+            selected={dateRange}
+            onSelect={handleDateSelect}
+            numberOfMonths={2}
+            className="rounded-lg border shadow-sm w-full"
           />
         </PopoverContent>
       </Popover>

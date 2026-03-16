@@ -15,6 +15,7 @@ import {
   CardContent,
 } from "./ui/Card";
 import { Button } from "./ui/button";
+import { MapPin } from "lucide-react";
 
 interface ItineraryDisplayProps {
   plan: ItineraryPlan;
@@ -122,7 +123,7 @@ const ItineraryDisplay = forwardRef<HTMLDivElement, ItineraryDisplayProps>(
                 {day.activities.map((activity, index) => (
                   <div
                     key={index}
-                    className="rounded-lg border bg-muted/50 p-4"
+                    className="relative rounded-lg border bg-muted/50 p-4"
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex-1">
@@ -138,15 +139,25 @@ const ItineraryDisplay = forwardRef<HTMLDivElement, ItineraryDisplayProps>(
                         <p className="text-muted-foreground text-sm leading-relaxed">
                           {activity.description}
                         </p>
-
-                        {activity.travel_time_to_next && (
-                          <div className="mt-3 p-2 bg-muted/50 rounded-md">
-                            <p className="text-xs text-muted-foreground">
-                              🚗 Travel time to next activity:{" "}
-                              {activity.travel_time_to_next}
-                            </p>
-                          </div>
-                        )}
+                        <div className="flex item-end justify-between">
+                          {activity.travel_time_to_next && (
+                            <div className="mt-3 p-2 bg-muted rounded-md">
+                              <p className="text-xs text-muted-foreground">
+                                🚗 Travel time to next activity:{" "}
+                                {activity.travel_time_to_next}
+                              </p>
+                            </div>
+                          )}
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            onClick={() => {
+                              window.open("");
+                            }}
+                          >
+                            <MapPin />
+                          </Button>
+                        </div>
                       </div>
 
                       {activity.booking_type && !isReadOnly && onBooking && (
@@ -158,7 +169,7 @@ const ItineraryDisplay = forwardRef<HTMLDivElement, ItineraryDisplayProps>(
                             activity.booking_type,
                           )}
                           size="sm"
-                          className="ml-4"
+                          className="ml-4 absolute right-2 top-2"
                         >
                           {getBookingButtonText(activity.booking_type)}
                         </Button>

@@ -34,3 +34,43 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Ollama Server Commands
+
+### Start Server
+```bash
+ollama serve
+```
+
+### Check Status
+```bash
+# Check if server is running
+curl http://localhost:11434/api/tags
+
+# Check health endpoint
+curl http://localhost:11434/
+
+# Check process status
+ps aux | grep ollama
+
+# Check port usage
+lsof -i :11434
+```
+
+### Model Management
+```bash
+# List installed models
+ollama list
+
+# Pull/install qwen2.5:7b
+ollama pull qwen2.5:7b
+
+# Test model directly
+ollama run qwen2.5:7b "Hello"
+```
+
+### Quick Health Check
+```bash
+# Verify everything is working
+ollama list && curl -s http://localhost:11434/ | head -1
+```

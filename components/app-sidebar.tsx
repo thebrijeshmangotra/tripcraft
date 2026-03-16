@@ -6,10 +6,7 @@ import {
   BookOpen,
   Bot,
   Command,
-  Frame,
   GalleryVerticalEnd,
-  Map,
-  PieChart,
   PlaneTakeoff,
   Settings2,
   SquareTerminal,
@@ -18,7 +15,6 @@ import {
 import { NavMain } from "@/components/nav-main";
 import { NavChatHistory } from "@/components/nav-projects";
 import { NavUser } from "@/components/nav-user";
-import { TeamSwitcher } from "@/components/team-switcher";
 import {
   Sidebar,
   SidebarContent,
